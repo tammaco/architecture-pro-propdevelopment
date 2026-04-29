@@ -1,0 +1,14 @@
+# Certificates and keys
+*.key
+*.crt
+*.csr
+*.pem
+*.p12
+
+# kubeconfig files (если там будут чужие ключи)
+kubeconfig
+*.kubeconfig
+
+# Minikube files
+.certs/
+certs/

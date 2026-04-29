@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: root-user-pod
+  namespace: audit-zone
+  labels:
+    app: compliant
+spec:
+  containers:
+  - name: nginx
+    image: nginx:latest
+    securityContext:
+      runAsNonRoot: true
+      runAsUser: 1002
+      capabilities:
+        drop: ["ALL"]
+      allowPrivilegeEscalation: false

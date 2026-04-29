@@ -1,0 +1,25 @@
+@startuml SmartHouse
+title SmartHouse Context Diagram
+
+top to bottom direction
+
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/master/C4_Component.puml
+
+Person(user, "User", "Собственник")
+
+System(propdev, "Витрина сервисов для собственников", "Mobile app(iOS, Android)")
+
+System_Ext(IntelligentBarrier, "Интеллектуальный шлагбаум", "Интеллектуальный шлагбаум на въезде в ЖК")
+System_Ext(IntelligentIntercom, "Интеллектуальный домофон", "Интеллектуальный домофон в квартире собственника")
+
+System_Ext(SmartHouseApi, "API управления домофоном и шлагбаумом", "Партнёрское API для управления устройствами")
+
+Rel(user, propdev, "Использует мобильное приложение", "Mobile app")
+
+Rel(propdev, SmartHouseApi, "Отправка команд устройствам")
+Rel(SmartHouseApi, propdev, "Информация о состоянии устройств и получение событий")
+
+Rel(SmartHouseApi, IntelligentBarrier, "Получаение событий с устройств и отправка команд", "Wi-Fi")
+Rel(SmartHouseApi, IntelligentIntercom, "Получаение событий с устройств и отправка команд", "Wi-Fi")
+
+@enduml

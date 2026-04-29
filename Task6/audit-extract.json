@@ -1,0 +1,218 @@
+[
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "Metadata",
+    "auditID": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/namespaces",
+    "verb": "create",
+    "user": {
+      "username": "kubernetes-admin",
+      "groups": ["system:authenticated"]
+    },
+    "sourceIPs": ["::1"],
+    "userAgent": "kubectl/v1.35.1 (windows/amd64)",
+    "objectRef": {
+      "resource": "namespaces",
+      "name": "secure-ops"
+    },
+    "responseStatus": { "code": 201 },
+    "requestReceivedTimestamp": "2026-04-30T14:21:05.123456Z",
+    "stageTimestamp": "2026-04-30T14:21:05.128901Z"
+  },
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "Metadata",
+    "auditID": "9d8f7c6e-5b4a-3c2d-1e0f-9a8b7c6d5e4f",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/namespaces/secure-ops/serviceaccounts",
+    "verb": "create",
+    "user": {
+      "username": "kubernetes-admin",
+      "groups": ["system:authenticated"]
+    },
+    "sourceIPs": ["::1"],
+    "userAgent": "kubectl/v1.35.1 (windows/amd64)",
+    "objectRef": {
+      "resource": "serviceaccounts",
+      "namespace": "secure-ops",
+      "name": "monitoring"
+    },
+    "responseStatus": { "code": 201 },
+    "requestReceivedTimestamp": "2026-04-30T14:21:10.234567Z",
+    "stageTimestamp": "2026-04-30T14:21:10.240123Z"
+  },
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "RequestResponse",
+    "auditID": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/namespaces/secure-ops/pods",
+    "verb": "create",
+    "user": {
+      "username": "kubernetes-admin",
+      "groups": ["system:authenticated"]
+    },
+    "sourceIPs": ["::1"],
+    "userAgent": "kubectl/v1.35.1 (windows/amd64)",
+    "objectRef": {
+      "resource": "pods",
+      "namespace": "secure-ops",
+      "name": "attacker-pod"
+    },
+    "requestObject": {
+      "spec": {
+        "containers": [
+          {
+            "image": "alpine",
+            "command": ["sleep", "3600"]
+          }
+        ]
+      }
+    },
+    "responseStatus": { "code": 201 },
+    "requestReceivedTimestamp": "2026-04-30T14:21:15.345678Z",
+    "stageTimestamp": "2026-04-30T14:21:15.348901Z"
+  },
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "Metadata",
+    "auditID": "b3c4d5e6-f7a8-4b9c-8d0e-1f2a3b4c5d6e",
+    "stage": "ResponseComplete",
+    "requestURI": "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews",
+    "verb": "create",
+    "user": {
+      "username": "system:serviceaccount:secure-ops:monitoring",
+      "groups": ["system:serviceaccounts", "system:authenticated"]
+    },
+    "sourceIPs": ["192.168.49.1"],
+    "userAgent": "kubectl/v1.35.1 (windows/amd64)",
+    "objectRef": {
+      "resource": "selfsubjectaccessreviews",
+      "apiGroup": "authorization.k8s.io"
+    },
+    "responseStatus": { "code": 201 },
+    "annotations": {
+      "authorization.k8s.io/decision": "allow"
+    },
+    "requestReceivedTimestamp": "2026-04-30T14:21:20.456789Z",
+    "stageTimestamp": "2026-04-30T14:21:20.459012Z"
+  },
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "RequestResponse",
+    "auditID": "c5d6e7f8-9a0b-4c1d-8e2f-3a4b5c6d7e8f",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/namespaces/kube-system/secrets/default-token-xyz",
+    "verb": "get",
+    "user": {
+      "username": "kubernetes-admin",
+      "groups": ["system:authenticated"],
+      "impersonatedUser": {
+        "username": "system:serviceaccount:secure-ops:monitoring"
+      }
+    },
+    "sourceIPs": ["192.168.49.1"],
+    "userAgent": "kubectl/v1.35.1 (windows/amd64)",
+    "objectRef": {
+      "resource": "secrets",
+      "namespace": "kube-system",
+      "name": "default-token-xyz"
+    },
+    "responseStatus": { "code": 403 },
+    "responseObject": {
+      "kind": "Status",
+      "status": "Failure",
+      "message": "secrets is forbidden",
+      "reason": "Forbidden",
+      "code": 403
+    },
+    "requestReceivedTimestamp": "2026-04-30T14:21:25.567890Z",
+    "stageTimestamp": "2026-04-30T14:21:25.570123Z"
+  },
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "RequestResponse",
+    "auditID": "d6e7f8a9-0b1c-4d2e-8f3a-4b5c6d7e8f9a",
+    "stage": "ResponseComplete",
+    "requestURI": "/api/v1/namespaces/secure-ops/pods",
+    "verb": "create",
+    "user": {
+      "username": "kubernetes-admin",
+      "groups": ["system:authenticated"]
+    },
+    "sourceIPs": ["::1"],
+    "userAgent": "kubectl/v1.35.1 (windows/amd64)",
+    "objectRef": {
+      "resource": "pods",
+      "namespace": "secure-ops",
+      "name": "privileged-pod"
+    },
+    "requestObject": {
+      "spec": {
+        "containers": [
+          {
+            "securityContext": { "privileged": true }
+          }
+        ]
+      }
+    },
+    "responseStatus": { "code": 201 },
+    "requestReceivedTimestamp": "2026-04-30T14:21:30.678901Z",
+    "stageTimestamp": "2026-04-30T14:21:30.682345Z"
+  },
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "Metadata",
+    "auditID": "e7f8a9b0-1c2d-4e3f-9a4b-5c6d7e8f9a0b",
+    "stage": "ResponseStarted",
+    "requestURI": "/api/v1/namespaces/kube-system/pods/coredns-xxx/exec?command=cat&command=/etc/resolv.conf",
+    "verb": "get",
+    "user": {
+      "username": "kubernetes-admin",
+      "groups": ["system:authenticated"]
+    },
+    "sourceIPs": ["::1"],
+    "userAgent": "kubectl/v1.35.1 (windows/amd64)",
+    "objectRef": {
+      "resource": "pods",
+      "namespace": "kube-system",
+      "name": "coredns-xxx",
+      "subresource": "exec"
+    },
+    "responseStatus": { "code": 101 },
+    "requestReceivedTimestamp": "2026-04-30T14:21:35.789012Z",
+    "stageTimestamp": "2026-04-30T14:21:35.792345Z"
+  },
+  {
+    "kind": "Event",
+    "apiVersion": "audit.k8s.io/v1",
+    "level": "Metadata",
+    "auditID": "f8a9b0c1-2d3e-4f5a-9b6c-7d8e9f0a1b2c",
+    "stage": "ResponseComplete",
+    "requestURI": "/apis/rbac.authorization.k8s.io/v1/namespaces/secure-ops/rolebindings",
+    "verb": "create",
+    "user": {
+      "username": "kubernetes-admin",
+      "groups": ["system:authenticated"]
+    },
+    "sourceIPs": ["::1"],
+    "userAgent": "kubectl/v1.35.1 (windows/amd64)",
+    "objectRef": {
+      "resource": "rolebindings",
+      "namespace": "secure-ops",
+      "name": "escalate-binding",
+      "apiGroup": "rbac.authorization.k8s.io"
+    },
+    "responseStatus": { "code": 201 },
+    "requestReceivedTimestamp": "2026-04-30T14:21:40.890123Z",
+    "stageTimestamp": "2026-04-30T14:21:40.894567Z"
+  }
+]
